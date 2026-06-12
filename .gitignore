@@ -6,3 +6,4 @@ Build/
 Builds/
 *.csproj
 *.sln
+*.suo
