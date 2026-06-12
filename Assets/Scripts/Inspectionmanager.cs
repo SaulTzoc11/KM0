@@ -15,12 +15,12 @@ public class InspectionManager : MonoBehaviour
     [SerializeField] private Image    realPassengerImage;
 
     [Header("--- Botones de decisión ---")]
-    [SerializeField] private Button   acceptButton;   // "Abrir ventana / Preguntar"
-    [SerializeField] private Button   rejectButton;   // "Ignorar / No abrir"
+    [SerializeField] private Button   acceptButton;
+    [SerializeField] private Button   rejectButton;
 
     [Header("--- Paneles a activar/desactivar ---")]
-    [SerializeField] private GameObject inspectionPanel;  // Este mismo panel
-    [SerializeField] private GameObject questionPanel;    // Panel de preguntas
+    [SerializeField] private GameObject inspectionPanel;
+    [SerializeField] private GameObject questionPanel;
 
     // Pasajero actual
     private Passengerdata _current;
@@ -31,7 +31,6 @@ public class InspectionManager : MonoBehaviour
 
     private void Awake()
     {
-        // Conectar botones
         if (acceptButton != null) acceptButton.onClick.AddListener(OnAccept);
         if (rejectButton != null) rejectButton.onClick.AddListener(OnReject);
     }
@@ -63,8 +62,35 @@ public class InspectionManager : MonoBehaviour
         // Mostrar sprite real del pasajero
         if (realPassengerImage != null) realPassengerImage.sprite = data.realPhoto;
 
-        // Activar panel
+        // Resetear estado: ocultar preguntas, mostrar inspección con botones
+        ResetearPaneles();
+    }
+
+    // -------------------------------------------------------
+    //  Resetear al estado inicial (botones visibles)
+    // -------------------------------------------------------
+
+    public void ResetearPaneles()
+    {
+        // Siempre ocultar el panel de preguntas primero
+        if (questionPanel   != null) questionPanel.SetActive(false);
+
+        // Mostrar panel de inspección
         if (inspectionPanel != null) inspectionPanel.SetActive(true);
+
+        // Asegurar que los botones están activos e interactuables
+        if (acceptButton != null)
+        {
+            acceptButton.gameObject.SetActive(true);
+            acceptButton.interactable = true;
+        }
+        if (rejectButton != null)
+        {
+            rejectButton.gameObject.SetActive(true);
+            rejectButton.interactable = true;
+        }
+
+        Debug.Log("[InspectionManager] Paneles reseteados. Botones visibles.");
     }
 
     // -------------------------------------------------------
@@ -74,7 +100,6 @@ public class InspectionManager : MonoBehaviour
     public void OnAccept()
     {
         Debug.Log("[Inspection] Jugador abre la ventana. Iniciando interrogatorio.");
-
         if (inspectionPanel != null) inspectionPanel.SetActive(false);
         if (questionPanel   != null) questionPanel.SetActive(true);
     }

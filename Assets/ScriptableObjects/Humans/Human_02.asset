@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c647c7ff206ae43a35f73149853484, type: 3}
+  m_Name: Human_02
+  m_EditorClassIdentifier: Assembly-CSharp::Passengerdata
+  passengerName: "Marta Sol\xEDs"
+  appPhoto: {fileID: 0}
+  appDestination: Hospital General, Zona 1
+  appDescription: Mujer, 40s, abrigo beige, bolso grande
+  realPhoto: {fileID: -6411476321748520871, guid: 4d7b0c7ffc4a5c14da0a1d18dd3bf80a, type: 3}
+  passengerType: 0
+  answers:
+  - questionType: 0
+    answerText: "Al hospital, mi mam\xE1 est\xE1 internada. Por favor ap\xFArese."
+    isAnomaly: 0
+  - questionType: 1
+    answerText: "Marta, Marta Sol\xEDs. \xBFPor qu\xE9 tanto interrogatorio a esta
+      hora?"
+    isAnomaly: 0
+  - questionType: 2
+    answerText: Vengo del trabajo, me llamaron de urgencia hace media hora.
+    isAnomaly: 0
+  - questionType: 3
+    answerText: "Horrible. No s\xE9 si mi mam\xE1 va a pasar la noche. \xBFPodemos
+      irnos ya?"
+    isAnomaly: 0

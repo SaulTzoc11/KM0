@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c647c7ff206ae43a35f73149853484, type: 3}
+  m_Name: Human_04
+  m_EditorClassIdentifier: Assembly-CSharp::Passengerdata
+  passengerName: Kevin Tzoc
+  appPhoto: {fileID: 0}
+  appDestination: Zona Viva, Zona 10
+  appDescription: Hombre, 20s, camisa de botones, algo tomado
+  realPhoto: {fileID: -3650205841603105223, guid: 5716c021d37710645b8aed990f535a49, type: 3}
+  passengerType: 0
+  answers:
+  - questionType: 0
+    answerText: Jaja a la zona vivaaa, que la fiesta no para hermano!
+    isAnomaly: 0
+  - questionType: 1
+    answerText: Kevin! Kevin Tzoc! Como tu amigo de toda la vida haha.
+    isAnomaly: 0
+  - questionType: 2
+    answerText: De una fiesta en la 12, brutal la noche, brutal. Pero ya me tengo
+      que ir.
+    isAnomaly: 0
+  - questionType: 3
+    answerText: "Diez de diez hermano, diez de diez. Hoy fue un buen d\xEDa."
+    isAnomaly: 0

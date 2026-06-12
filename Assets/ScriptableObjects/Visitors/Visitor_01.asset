@@ -16,7 +16,7 @@ MonoBehaviour:
   appPhoto: {fileID: 0}
   appDestination: 
   appDescription: 
-  realPhoto: {fileID: 0}
+  realPhoto: {fileID: 5731545664699813777, guid: f202bd762f24db44bbe35f79d13b9296, type: 3}
   passengerType: 1
   answers:
   - questionType: 0

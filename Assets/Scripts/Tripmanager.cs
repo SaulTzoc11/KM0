@@ -4,19 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// ============================================================
-//  KM 0 — TripManager.cs (v3 — sistema completo)
-//
-//  Orquesta el viaje completo:
-//    • Vista frontal con fondos por zona
-//    • Vista trasera con pasajero (TripCameraSystem)
-//    • Diálogos durante el viaje (TripDialogueSystem)
-//    • Facciones del pasajero (PassengerFaceSystem)
-//    • QTE para mantener el control
-//    • Space para voltear la cámara manualmente
-//
-//  ADJUNTAR A: Trip_Panel
-// ============================================================
 
 public class TripManager : MonoBehaviour
 {
@@ -77,6 +64,9 @@ public class TripManager : MonoBehaviour
             {KeyCode.A,"A"},{KeyCode.D,"D"},
             {KeyCode.W,"W"},{KeyCode.S,"S"}
         };
+
+    [Header("Referencia al InspectionManager")]
+    [SerializeField] private InspectionManager inspectionManager;
 
     private void Awake()
     {
@@ -405,6 +395,11 @@ public class TripManager : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         OcultarUI();
+
+        // Resetear el panel de inspección ANTES de generar el siguiente pasajero
+        if (inspectionManager != null)
+            inspectionManager.ResetearPaneles();
+
         if (GameManager.Instance != null)
             GameManager.Instance.OnViajeTerminado();
     }

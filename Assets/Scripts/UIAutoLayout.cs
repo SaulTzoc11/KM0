@@ -95,6 +95,12 @@ public class UIAutoLayout : MonoBehaviour
                     ConfigurarSummary(hijo.gameObject);
                     break;
 
+                case "Shop_Panel":
+                    EstirarPantallaCompleta(rt);
+                    SetFondo(hijo.gameObject, new Color(0.04f, 0.03f, 0.02f, 0.98f));
+                    ConfigurarShop(hijo.gameObject);
+                    break;
+
                 case "GameOver_Panel":
                     EstirarPantallaCompleta(rt);
                     SetFondo(hijo.gameObject, new Color(0.02f, 0f, 0f, 0.98f));
@@ -106,6 +112,7 @@ public class UIAutoLayout : MonoBehaviour
         SetActivo("Question_Panel",   false);
         SetActivo("Summary_Panel",    false);
         SetActivo("GameOver_Panel",   false);
+        SetActivo("Shop_Panel",       false);
         SetActivo("Trip_Panel",       true);
         SetActivo("HUD_Panel",        true);
         SetActivo("Background_Layer", true);
@@ -442,15 +449,134 @@ public class UIAutoLayout : MonoBehaviour
             }
         }
 
+        // Botón CONTINUAR — lado derecho
         var btn = BuscarHijoNombre(panel, "ContinueButton");
         if (btn != null)
         {
             var rt = btn.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.35f, 0.07f);
-            rt.anchorMax = new Vector2(0.65f, 0.17f);
+            rt.anchorMin = new Vector2(0.55f, 0.07f);
+            rt.anchorMax = new Vector2(0.82f, 0.17f);
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
             SetFondo(btn, new Color(0.12f, 0.12f, 0.20f, 0.95f));
             SetTextoBoton(btn, "CONTINUAR", 26, new Color(0.9f, 0.78f, 0.25f));
+        }
+
+        // Botón TIENDA — lado izquierdo
+        var btnTienda = BuscarHijoNombre(panel, "ShopButton");
+        if (btnTienda != null)
+        {
+            var rt = btnTienda.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.18f, 0.07f);
+            rt.anchorMax = new Vector2(0.45f, 0.17f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            SetFondo(btnTienda, new Color(0.25f, 0.15f, 0.04f, 0.95f));
+            SetTextoBoton(btnTienda, "TIENDA", 26, new Color(0.95f, 0.72f, 0.2f));
+        }
+    }
+
+    // -------------------------------------------------------
+    //  Shop Panel
+    // -------------------------------------------------------
+    private void ConfigurarShop(GameObject panel)
+    {
+        // Título
+        var titulo = BuscarHijoNombre(panel, "ShopTitle");
+        if (titulo != null)
+        {
+            var rt = titulo.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.1f, 0.87f);
+            rt.anchorMax = new Vector2(0.9f, 0.97f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var tmp = titulo.GetComponent<TMP_Text>();
+            if (tmp != null)
+            {
+                tmp.text = "— TIENDA —";
+                tmp.fontSize = 42; tmp.color = new Color(0.95f, 0.72f, 0.2f);
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.enableAutoSizing = false;
+            }
+        }
+
+        // Saldo
+        var saldo = BuscarHijoNombre(panel, "ShopMoneyText");
+        if (saldo != null)
+        {
+            var rt = saldo.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.35f, 0.80f);
+            rt.anchorMax = new Vector2(0.65f, 0.88f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var tmp = saldo.GetComponent<TMP_Text>();
+            if (tmp != null)
+            {
+                tmp.fontSize = 28; tmp.color = new Color(0.3f, 0.95f, 0.4f);
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.enableAutoSizing = false;
+            }
+        }
+
+        // Mensaje de feedback
+        var msg = BuscarHijoNombre(panel, "ShopMessageText");
+        if (msg != null)
+        {
+            var rt = msg.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.1f, 0.73f);
+            rt.anchorMax = new Vector2(0.9f, 0.80f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var tmp = msg.GetComponent<TMP_Text>();
+            if (tmp != null)
+            {
+                tmp.fontSize = 22; tmp.color = new Color(0.75f, 0.85f, 0.75f);
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.enableAutoSizing = false;
+            }
+        }
+
+        // --- Consumibles (fila superior) ---
+        string[] consumibles  = { "BtnCafe", "BtnChicles", "BtnSandwich" };
+        float[]  xMin         = { 0.05f,      0.37f,        0.69f };
+        float[]  xMax         = { 0.33f,      0.63f,        0.95f };
+        Color    colorConsumible = new Color(0.10f, 0.18f, 0.10f, 0.95f);
+
+        for (int i = 0; i < consumibles.Length; i++)
+        {
+            var btn = BuscarHijoNombre(panel, consumibles[i]);
+            if (btn == null) continue;
+            var rt = btn.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(xMin[i], 0.44f);
+            rt.anchorMax = new Vector2(xMax[i], 0.70f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            SetFondo(btn, colorConsumible);
+            SetTextoBoton(btn, consumibles[i], 22, new Color(0.8f, 1f, 0.8f));
+        }
+
+        // --- Mejoras (fila inferior) ---
+        string[] mejoras    = { "BtnLuzLED", "BtnEspejo" };
+        float[]  mxMin      = { 0.08f,        0.52f };
+        float[]  mxMax      = { 0.48f,        0.92f };
+        Color    colorMejora = new Color(0.10f, 0.10f, 0.25f, 0.95f);
+
+        for (int i = 0; i < mejoras.Length; i++)
+        {
+            var btn = BuscarHijoNombre(panel, mejoras[i]);
+            if (btn == null) continue;
+            var rt = btn.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(mxMin[i], 0.15f);
+            rt.anchorMax = new Vector2(mxMax[i], 0.40f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            SetFondo(btn, colorMejora);
+            SetTextoBoton(btn, mejoras[i], 22, new Color(0.8f, 0.8f, 1f));
+        }
+
+        // Botón Cerrar tienda
+        var cerrar = BuscarHijoNombre(panel, "ShopCloseButton");
+        if (cerrar != null)
+        {
+            var rt = cerrar.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.35f, 0.02f);
+            rt.anchorMax = new Vector2(0.65f, 0.12f);
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            SetFondo(cerrar, new Color(0.20f, 0.05f, 0.05f, 0.95f));
+            SetTextoBoton(cerrar, "VOLVER AL RESUMEN", 22, new Color(1f, 0.75f, 0.75f));
         }
     }
 
@@ -463,9 +589,53 @@ public class UIAutoLayout : MonoBehaviour
         var roadView = BuscarHijoNombre(panel, "RoadView");
         if (roadView != null) EstirarPantallaCompleta(roadView.GetComponent<RectTransform>());
 
-        // RearView — pantalla completa
+        // RearView — pantalla completa + configurar hijos
         var rearView = BuscarHijoNombre(panel, "RearView");
-        if (rearView != null) EstirarPantallaCompleta(rearView.GetComponent<RectTransform>());
+        if (rearView != null)
+        {
+            EstirarPantallaCompleta(rearView.GetComponent<RectTransform>());
+
+            // Fondo interior del taxi — pantalla completa
+            var taxiInterior = BuscarHijoNombre(rearView, "TaxiInterior");
+            if (taxiInterior != null)
+            {
+                EstirarPantallaCompleta(taxiInterior.GetComponent<RectTransform>());
+                var img = taxiInterior.GetComponent<Image>();
+                if (img != null) { img.color = Color.white; img.preserveAspect = false; }
+            }
+
+            // Pasajero en el asiento — centrado, ocupa 60% del ancho, parte inferior
+            var passengerSeat = BuscarHijoNombre(rearView, "PassengerSeat");
+            if (passengerSeat != null)
+            {
+                var rt = passengerSeat.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.20f, 0.0f);
+                rt.anchorMax = new Vector2(0.80f, 0.85f);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                var img = passengerSeat.GetComponent<Image>();
+                if (img != null) { img.color = Color.white; img.preserveAspect = true; }
+            }
+
+            // Nombre del pasajero en vista trasera — esquina inferior izquierda
+            var nameText = BuscarHijoNombre(rearView, "PassengerNameText");
+            if (nameText != null)
+            {
+                var rt = nameText.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.02f, 0.03f);
+                rt.anchorMax = new Vector2(0.55f, 0.11f);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                var tmp = nameText.GetComponent<TMP_Text>();
+                if (tmp != null)
+                {
+                    tmp.fontSize  = 28;
+                    tmp.color     = new Color(0.9f, 0.78f, 0.25f);
+                    tmp.alignment = TextAlignmentOptions.MidlineLeft;
+                    tmp.enableAutoSizing = false;
+                }
+            }
+        }
 
         // TransitionOverLay y MotionBlurOverlay — pantalla completa
         var trans = BuscarHijoNombre(panel, "TransitionOverLay");
@@ -560,17 +730,25 @@ public class UIAutoLayout : MonoBehaviour
             }
         }
 
-        // RearviewMirror — esquina superior derecha
+        // RearviewMirror — solo visible en vista frontal, esquina superior derecha
         var mirror = BuscarHijoNombre(panel, "RearviewMirror");
         if (mirror != null)
         {
             var rt = mirror.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.72f,0.55f); rt.anchorMax = new Vector2(0.98f,0.88f);
+            rt.anchorMin = new Vector2(0.72f, 0.55f); rt.anchorMax = new Vector2(0.98f, 0.88f);
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-            SetFondo(mirror, new Color(0.05f,0.05f,0.05f,0.9f));
+            SetFondo(mirror, new Color(0.05f, 0.05f, 0.05f, 0.9f));
+            // Configurar imagen del espejo si existe
+            var mirrorImg = BuscarHijoNombre(mirror, "MirrorImage");
+            if (mirrorImg != null)
+            {
+                EstirarPantallaCompleta(mirrorImg.GetComponent<RectTransform>());
+                var img = mirrorImg.GetComponent<Image>();
+                if (img != null) { img.color = Color.white; img.preserveAspect = true; }
+            }
         }
 
-        // TripResultText — centro pantalla
+        // TripResultText — centro pantalla, OCULTO al inicio
         var result = BuscarHijoNombre(panel, "TripResultText");
         if (result != null)
         {
@@ -580,6 +758,7 @@ public class UIAutoLayout : MonoBehaviour
             SetFondo(result, new Color(0,0,0,0.88f));
             var tmp = result.GetComponent<TMP_Text>();
             if (tmp != null) { tmp.fontSize=34; tmp.color=new Color(0.9f,0.78f,0.3f); tmp.alignment=TextAlignmentOptions.Center; tmp.enableAutoSizing=false; }
+            result.SetActive(false); // Oculto hasta que termine el viaje
         }
 
         // DialoguePanel — franja inferior

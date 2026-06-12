@@ -2,18 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// ============================================================
-//  KM 0 — GameManager.cs
-//
-//  Orquesta el juego completo:
-//    • Administra las 5 noches
-//    • Lleva el dinero y la reputación
-//    • Escucha los eventos de GameEvents y reacciona
-//    • Muestra el resumen al final de cada noche
-//
-//  ADJUNTAR A: GameObject "GameManager" en la escena
-//  (el mismo que tiene PassengerGenerator)
-// ============================================================
 
 public class GameManager : MonoBehaviour
 {
@@ -37,6 +25,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject resumenPanel;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text   resumenText;
+    [SerializeField] private Button     btnAbrirTienda; // Botón "Tienda" en el resumen
 
     // -------------------------------------------------------
     //  Estado interno
@@ -159,6 +148,21 @@ public class GameManager : MonoBehaviour
             return;
         }
         // TripManager también maneja el fin de viaje del visitante
+    }
+
+    // -------------------------------------------------------
+    //  API pública para la tienda
+    // -------------------------------------------------------
+
+    public float Dinero => _dinero;
+
+    // Devuelve true si había suficiente dinero y lo descuenta
+    public bool GastarDinero(float cantidad)
+    {
+        if (_dinero < cantidad) return false;
+        _dinero -= cantidad;
+        ActualizarHUD();
+        return true;
     }
 
     // Llamado por TripManager al terminar el viaje

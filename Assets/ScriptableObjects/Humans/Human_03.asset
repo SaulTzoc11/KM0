@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c647c7ff206ae43a35f73149853484, type: 3}
+  m_Name: Human_03
+  m_EditorClassIdentifier: Assembly-CSharp::Passengerdata
+  passengerName: "Don Roberto Aj\xFA"
+  appPhoto: {fileID: 0}
+  appDestination: Mercado Central, Zona 4
+  appDescription: Hombre mayor, 60s, sombrero, chaleco oscuro
+  realPhoto: {fileID: -8044466121132428989, guid: 52ffd8608fde95f41b4bc8166dea48f6, type: 3}
+  passengerType: 0
+  answers:
+  - questionType: 0
+    answerText: Al mercado, muchacho. Tengo que dejar unas cajas antes del amanecer.
+    isAnomaly: 0
+  - questionType: 1
+    answerText: "Roberto Aj\xFA Chumil, para servirle. \xBFYa podemos irnos?"
+    isAnomaly: 0
+  - questionType: 2
+    answerText: "De la bodega de mi hijo, en la colonia. Trabajo toda la noche, as\xED
+      es esto."
+    isAnomaly: 0
+  - questionType: 3
+    answerText: Como siempre, cansado pero con ganas. A esta edad uno ya no duerme
+      igual.
+    isAnomaly: 0

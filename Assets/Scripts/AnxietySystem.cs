@@ -87,6 +87,13 @@ public class AnxietySystem : MonoBehaviour
     // Llamado desde QuestionSystem cuando detecta anomalía
     public void AnomaliaDetectada()   => AumentarAnsiedad(anomalyIncrease);
 
+    // Usado por la tienda (chicles)
+    public void ReducirAnsiedad(float cantidad)
+    {
+        anxietyLevel = Mathf.Clamp(anxietyLevel - cantidad, 0f, maxLevel);
+        ActualizarUI();
+    }
+
     // -------------------------------------------------------
     //  UI
     // -------------------------------------------------------

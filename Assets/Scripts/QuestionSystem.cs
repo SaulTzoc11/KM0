@@ -26,6 +26,9 @@ public class QuestionSystem : MonoBehaviour
     [Header("--- Panel de preguntas (este mismo GameObject) ---")]
     [SerializeField] private GameObject questionPanel;
 
+    [Header("--- Referencia al InspectionManager ---")]
+    [SerializeField] private InspectionManager inspectionManager;
+
     // -------------------------------------------------------
     //  Estado interno
     // -------------------------------------------------------
@@ -230,5 +233,8 @@ public class QuestionSystem : MonoBehaviour
             Debug.Log("[QuestionSystem] Denegación incorrecta: era humano.");
             GameEvents.TriggerWrongReject();
         }
+
+        // Volver a mostrar el panel de inspección con botones para el siguiente pasajero
+        if (inspectionManager != null) inspectionManager.ResetearPaneles();
     }
 }
