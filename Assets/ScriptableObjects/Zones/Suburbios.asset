@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9c961b322a32643b326cac8f32d82b, type: 3}
+  m_Name: Suburbios
+  m_EditorClassIdentifier: Assembly-CSharp::CityZone
+  zoneName: 
+  zoneColor: {r: 0.19607843, g: 0.47058824, b: 0.19607843, a: 0}
+  zoneDescription: 
+  backgrounds:
+  - {fileID: -4060829310456555459, guid: d60bad448e424e0428ed8323b13d79e3, type: 3}
+  - {fileID: -403939079574096437, guid: df2b5a8576b4201479f6318351adb20a, type: 3}
+  - {fileID: 3142447343326663487, guid: e6d964f4fd185cb47bc96ebe88c15398, type: 3}
+  - {fileID: 89680081010141085, guid: c3e1b609b1f832a4282942c22d440727, type: 3}
+  - {fileID: -7680942733976789826, guid: 1159536816ed6cc47b922c576db0523c, type: 3}
+  - {fileID: -6499285549753832050, guid: f7417e56f2ffdcd478785930d5719c87, type: 3}
+  - {fileID: 6942307846512153799, guid: e4b3733049b32ea429685162aa037e2e, type: 3}
+  locations:
+  - locationName: Hardy Valley
+    locationAddress: 
+    locationDescription: "Un campo con casas cerca, algo sombr\xEDo para ser honesto"
+    locationImage: {fileID: 0}
+  - locationName: "Tatoo\xB4s"
+    locationAddress: 
+    locationDescription: Un parque tranquilo, con mucha historia detras
+    locationImage: {fileID: 0}
+  - locationName: Farmacia La Mejor
+    locationAddress: 
+    locationDescription: Una farmacia disponible siempre para sus clientes, de color
+      blanco e iluminada
+    locationImage: {fileID: 0}
+  connectedZones:
+  - {fileID: 11400000, guid: 4ced728e0080a3f47afc3635c0211108, type: 2}
+  - {fileID: 11400000, guid: 7d7e9a354d18774498ac16ced8abf886, type: 2}
+  - {fileID: 11400000}
+  dangerLevel: 0.2
+  speedMultiplier: 1

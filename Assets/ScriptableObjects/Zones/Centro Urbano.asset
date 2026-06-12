@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9c961b322a32643b326cac8f32d82b, type: 3}
+  m_Name: Centro Urbano
+  m_EditorClassIdentifier: Assembly-CSharp::CityZone
+  zoneName: Centro Urbano
+  zoneColor: {r: 1, g: 0.54901963, b: 0, a: 0}
+  zoneDescription: 
+  backgrounds:
+  - {fileID: 8137348650473831196, guid: da5aa2e019fb5594abced3095435197d, type: 3}
+  - {fileID: 5563360777692678937, guid: 4b1594506bbe49c4e8157479d1e357a7, type: 3}
+  - {fileID: 5563360777692678937, guid: 4b1594506bbe49c4e8157479d1e357a7, type: 3}
+  - {fileID: -867171867098561829, guid: 9710f0125059f444fa7c2b9fa4dd5294, type: 3}
+  locations:
+  - locationName: "Hotel P\xFAblico"
+    locationAddress: 2da calle - zona 3
+    locationDescription: "Hospital p\xFAblico de la ciudad, donde la gente busca
+      ser curada de lo que sea."
+    locationImage: {fileID: 0}
+  - locationName: Hotel My Sweet Dreams
+    locationAddress: 3ra calle - avenida 16 zona 7
+    locationDescription: Un hotel barato donde muchos solo buscan descansar solo
+      por una noche
+    locationImage: {fileID: 0}
+  - locationName: Edificio Brown Carl
+    locationAddress: Avenida 4 calle 11 zona 11
+    locationDescription: "Uno de los mayores edificios mas conocidos de la ciudad,
+      de reputaci\xF3n pol\xE9mica "
+    locationImage: {fileID: 0}
+  connectedZones:
+  - {fileID: 11400000, guid: a6f99c7b9e19ec740927e6dd83093bda, type: 2}
+  - {fileID: 11400000}
+  - {fileID: 11400000, guid: 4ced728e0080a3f47afc3635c0211108, type: 2}
+  dangerLevel: 0.3
+  speedMultiplier: 1

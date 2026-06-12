@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9c961b322a32643b326cac8f32d82b, type: 3}
+  m_Name: Autopista
+  m_EditorClassIdentifier: Assembly-CSharp::CityZone
+  zoneName: 
+  zoneColor: {r: 0.11764706, g: 0.23529412, b: 0.47058824, a: 0}
+  zoneDescription: 
+  backgrounds:
+  - {fileID: 7953675213552211900, guid: bb2f5278a34f72b428194fe26b264f32, type: 3}
+  - {fileID: 8365583444067327589, guid: 7cc3eb579c83210459e00c0aef9ff0d8, type: 3}
+  - {fileID: 8839329722602684398, guid: 0d87e94ffe079024890ec27093e774f7, type: 3}
+  - {fileID: -4464688465387156599, guid: d2e61b5d25a144c4caa52b9640886461, type: 3}
+  locations:
+  - locationName: Gasolinera UNO
+    locationAddress: Camino a silent city
+    locationDescription: 'Gasolinera azul, con letrero UNO '
+    locationImage: {fileID: 0}
+  - locationName: Gasolinera Shell
+    locationAddress: 
+    locationDescription: 'Gasolinera Roja con blanco '
+    locationImage: {fileID: 0}
+  - locationName: 'Puente High volture '
+    locationAddress: 
+    locationDescription: Puento que pasa por encima de Sleep city
+    locationImage: {fileID: 0}
+  connectedZones:
+  - {fileID: 11400000, guid: 7d7e9a354d18774498ac16ced8abf886, type: 2}
+  - {fileID: 11400000, guid: a6f99c7b9e19ec740927e6dd83093bda, type: 2}
+  dangerLevel: 0.5
+  speedMultiplier: 1.5

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c647c7ff206ae43a35f73149853484, type: 3}
+  m_Name: Visitor_01
+  m_EditorClassIdentifier: Assembly-CSharp::Passengerdata
+  passengerName: Elena Ruiz
+  appPhoto: {fileID: 0}
+  appDestination: 
+  appDescription: 
+  realPhoto: {fileID: 0}
+  passengerType: 1
+  answers:
+  - questionType: 0
+    answerText: Al... lugar. El lugar es correcto
+    isAnomaly: 1
+  - questionType: 1
+    answerText: Elena. Elena Ruiz
+    isAnomaly: 0
+  - questionType: 2
+    answerText: "De ning\xFAn lado en espec\xEDfico"
+    isAnomaly: 1
+  - questionType: 3
+    answerText: No te entiendo nada.
+    isAnomaly: 1

@@ -1,0 +1,8 @@
+Library/
+Logs/
+UserSettings/
+Obj/
+Build/
+Builds/
+*.csproj
+*.sln

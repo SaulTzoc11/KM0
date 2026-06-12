@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c647c7ff206ae43a35f73149853484, type: 3}
+  m_Name: NewPassenger
+  m_EditorClassIdentifier: Assembly-CSharp::Passengerdata
+  passengerName: Juan Cojtin
+  appPhoto: {fileID: -7820218412648132998, guid: 2753a1afa79e0c746bb63269f655476c, type: 3}
+  appDestination: UMES, Zona 9
+  appDescription: 'Hombre, 20s, Sudadera gris '
+  realPhoto: {fileID: -7820218412648132998, guid: 2753a1afa79e0c746bb63269f655476c, type: 3}
+  passengerType: 0
+  answers:
+  - questionType: 0
+    answerText: A la UMES de las americas que tengo que ir a estudiar
+    isAnomaly: 0
+  - questionType: 1
+    answerText: "Si, Juan Luis Cojt\xEDn"
+    isAnomaly: 0
+  - questionType: 2
+    answerText: "Vengo de hacer unas onda de por ah\xED, algo cansado la verdad"
+    isAnomaly: 0
+  - questionType: 3
+    answerText: La verdad algo movido, pero todo bien, buena onda por preguntar
+    isAnomaly: 0
